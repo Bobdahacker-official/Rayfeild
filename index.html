@@ -2,166 +2,796 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>IDBlox</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>IDBlox · Arcade</title>
 <style>
-:root{color-scheme:dark;--bg:#11121a;--panel:#191b27;--line:#36384c;--ink:#f6f4ff;--muted:#b4b6cc;--acid:#d7fb57;--purple:#b099ff}
+:root{color-scheme:dark;--bg:#101018;--panel:#191923;--raised:#242435;--ink:#fbf8ff;--muted:#bbb8cc;--border:#363447;--lime:#d2fa60;--violet:#b5a2ff;--mono:ui-monospace,Consolas,monospace}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-header{border-bottom:1px solid var(--line)}
-nav,main{width:min(1120px,calc(100% - 40px));margin:auto}
-nav{height:75px;display:flex;align-items:center;justify-content:space-between}
-.brand{display:flex;align-items:center;gap:13px;font-size:28px;font-weight:950;letter-spacing:-1.6px}
-.logo{display:inline-block;width:23px;height:23px;border:7px solid var(--acid);transform:rotate(-13deg);margin-left:3px}
-button{font:inherit;font-weight:800;cursor:pointer;border:0;border-radius:8px;background:var(--acid);color:#171b11;padding:12px 19px}
-button:hover:not(:disabled){filter:brightness(1.12)}
-button:focus-visible{outline:3px solid white;outline-offset:4px}
-button:disabled{cursor:default}
-.secondary{background:#252738;color:var(--ink);border:1px solid var(--line)}
-main{padding:clamp(28px,7vw,90px) 0}
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:490px;overflow:hidden;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
-.copy{padding:clamp(26px,5vw,64px);align-self:center;z-index:1}
-.label{color:var(--acid);font:700 12px/1.4 ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
-h1{font-size:clamp(42px,7vw,93px);line-height:.94;letter-spacing:-.075em;margin:16px 0 24px}
-p{color:var(--muted);max-width:42ch;margin:0 0 24px}
-.art{position:relative;display:grid;place-items:center;min-height:290px;overflow:hidden;background:radial-gradient(ellipse at 50% 48%,#4c397e,transparent 65%),linear-gradient(150deg,#221a37,#161826)}
-.art::before{content:"";position:absolute;inset:0;background-image:linear-gradient(#b69dff22 1px,transparent 1px),linear-gradient(90deg,#b69dff22 1px,transparent 1px);background-size:30px 30px;mask-image:linear-gradient(110deg,transparent,black)}
-.art::after{content:"";position:absolute;width:76%;aspect-ratio:1;border:1px solid #ac93ff6b;border-radius:50%;box-shadow:0 0 0 28px #b099ff13,0 0 0 58px #b099ff13;pointer-events:none}
-.frame{position:relative;z-index:1;width:min(65%,250px);aspect-ratio:1;border:2px solid #a98cff;border-radius:23px;display:grid;place-items:center;background:#221a38a8;overflow:hidden}
-.face{position:relative;width:49%;height:52%;border:3px solid #dbceff;border-radius:39% 39% 45% 45%;box-shadow:0 0 24px #a98cff72}
-.face::before{position:absolute;content:"";width:10%;aspect-ratio:1;background:#dbceff;top:35%;left:25%;box-shadow:45px 0 #dbceff}
-.face::after{position:absolute;content:"";width:31%;height:14%;border-bottom:3px solid #dbceff;border-radius:50%;left:34%;bottom:18%}
-.beam{position:absolute;top:52%;width:100%;height:2px;background:var(--acid);box-shadow:0 0 15px 3px #d7fb5780}
-.scanning .beam{animation:sweep .8s ease-in-out infinite alternate}
-@keyframes sweep{from{top:10%}to{top:90%}}
-dialog{width:min(460px,calc(100% - 32px));max-height:calc(100% - 32px);padding:24px;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink)}
-dialog::backdrop{background:#0a0912ce}
-.dialog-head{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
-h2,h3{line-height:1.15;margin:0}
-.close{padding:5px 13px;font-size:19px}
-.scan-art{min-height:0;height:180px;border-radius:12px;margin:16px 0}
-.scan-art .frame{width:130px}
-.camera{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
-.scan-art .face::before{box-shadow:27px 0 #dbceff}
-.options{display:grid;gap:8px}
-.soon{display:flex;justify-content:space-between;opacity:.66}
-.status{min-height:1.5em;margin:0 0 10px;font-weight:800;color:var(--acid)}
-.lobby-head{margin-bottom:32px}
-.games{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.card{overflow:hidden;border-radius:16px;border:1px solid var(--line);background:var(--panel)}
-.cover{height:180px;display:grid;place-items:center;overflow:hidden;background:radial-gradient(circle,#ffffff38,transparent 65%),repeating-linear-gradient(135deg,transparent 0 22px,#0002 23px 24px),var(--cover)}
-.cover span{display:grid;place-items:center;width:94px;aspect-ratio:1;border:2px solid #fff9;border-radius:23px;background:#161624b3;font-size:47px;box-shadow:9px 9px #12121a68;transform:rotate(-9deg)}
-.card h3{padding:18px 16px 21px;font-size:21px}
-@media(max-width:680px){.hero,.games{grid-template-columns:1fr}.hero{min-height:0}.art{min-height:260px}.hero .frame{width:160px}.hero .face::before{box-shadow:33px 0 #dbceff}.scan-art{min-height:0}.cover{height:135px}}
-@media(prefers-reduced-motion:reduce){.scanning .beam{animation:none}}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
+button:disabled{cursor:default;opacity:.58}
+:focus-visible{outline:3px solid var(--violet);outline-offset:4px}
+h1,h2,h3,p{margin:0}h1,h2,h3{line-height:1.06;letter-spacing:-.035em}p{color:var(--muted)}
+.wrap{width:min(1200px,calc(100% - 48px));margin:auto}
+.topbar{border-bottom:1px solid var(--border);background:#15151e}
+nav{min-height:70px;display:flex;align-items:center;gap:clamp(14px,3vw,36px)}
+.brand{display:inline-flex;align-items:center;gap:11px;font-size:25px;letter-spacing:-.07em;font-weight:950;text-decoration:none;margin-right:8px}
+.logo{width:21px;height:21px;border:6px solid var(--lime);transform:rotate(-14deg)}
+.navlink{color:var(--muted);font-weight:650;text-decoration:none}
+.navlink:hover{color:var(--ink)}
+.nav-end{margin-left:auto;display:flex;align-items:center;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:9px 17px;border:1px solid transparent;border-radius:8px;background:var(--lime);color:#191e11;font-weight:850;text-decoration:none}
+.btn:hover:not(:disabled){filter:brightness(1.12)}
+.soft{color:var(--ink);background:var(--raised);border-color:var(--border)}
+.subtle{color:var(--ink);background:transparent;border-color:var(--border)}
+.small{min-height:38px;padding:6px 12px;font-size:.9rem}
+main{padding:30px 0 48px}
+.hero{position:relative;overflow:hidden;isolation:isolate;border:1px solid #574b7b;border-radius:18px;background:#1f1940;min-height:370px;display:flex;align-items:center}
+.hero-copy{position:relative;z-index:2;padding:clamp(28px,5vw,65px);width:min(59%,660px)}
+.hero h1{font-size:clamp(45px,6.3vw,84px);letter-spacing:-.075em;margin:13px 0 15px;line-height:.93}
+.hero p{max-width:44ch;color:#e1d9fb;margin-bottom:22px}
+.hero .hero-actions{display:flex;flex-wrap:wrap;gap:10px}
+.eyebrow{display:inline-flex;align-items:center;border-radius:20px;border:1px solid #a083e3;color:#e5dcff;background:#38265e;padding:5px 10px;font:700 11px var(--mono);letter-spacing:.13em}
+.scene{position:absolute;inset:0 0 0 44%;background:radial-gradient(ellipse at 69% 47%,#6048ad,#29204c 61%,#211a40 81%);overflow:hidden}
+.scene:before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#f3e4ff 1px,transparent 2px) 12px 17px/73px 59px,radial-gradient(circle,#a898eb 1px,transparent 2px) 27px 7px/43px 33px;opacity:.42;mask-image:linear-gradient(100deg,transparent,#000 45%)}
+.scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1f1940,transparent 25%);pointer-events:none}
+.pixel{image-rendering:pixelated;user-select:none;pointer-events:none;object-fit:contain}
+.hero-pilot{position:absolute;width:36%;max-height:64%;right:18%;top:12%;transform:rotate(-13deg);filter:drop-shadow(8px 12px 0 #261b51)}
+.hero-bot{position:absolute;right:8%;bottom:26%;width:13%;transform:rotate(12deg)}
+.hero-gem{position:absolute;right:53%;top:23%;width:12%;transform:rotate(-12deg)}
+.portal{position:absolute;right:9%;top:5%;width:64%;height:82%;border:2px solid #bc9aff75;border-radius:50%;transform:rotate(-28deg);box-shadow:0 0 0 13px #b199ff26,0 0 0 26px #a389fa18,inset 0 0 34px #c9baff}
+.float-blocks{position:absolute;display:flex;height:60px;bottom:9%;right:16%;transform:skewY(-7deg)}
+.float-blocks img{width:60px;object-fit:fill}
+.float-blocks.far{bottom:23%;right:-2%;scale:.72;opacity:.77}
+.section{margin-top:38px;scroll-margin-top:15px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin:0 0 16px}
+.section-head h2{font-size:clamp(28px,3.8vw,44px)}
+.section-head p{font-size:.93rem}
+.games{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.card{background:var(--panel);border:1px solid var(--border);overflow:hidden;border-radius:13px;display:flex;flex-direction:column}
+.card:hover{border-color:#7f6aaf}
+.cover{position:relative;height:clamp(125px,16vw,205px);overflow:hidden;display:flex;align-items:center;justify-content:center}
+.cover.obby{background:repeating-linear-gradient(130deg,#decbff15 0 1px,transparent 1px 24px),radial-gradient(circle at 66% 30%,#8b65d1,#403270)}
+.cover.safety{background:linear-gradient(135deg,#166476,#0d2c4f)}
+.cover.care{background:linear-gradient(145deg,#a56470,#543a67)}
+.cover img{position:absolute;width:33%;height:76%;filter:drop-shadow(6px 7px #0d0d2169)}
+.obby .cover-a{left:24%;transform:rotate(-13deg)}.obby .cover-b{width:22%;right:19%;top:5%;transform:rotate(11deg)}
+.safety .cover-a{left:22%;transform:rotate(-10deg)}.safety .cover-b{right:17%;width:24%;transform:rotate(15deg)}
+.care .cover-a{left:13%;width:40%;height:90%;bottom:-9%}.care .cover-b{right:15%;width:25%;transform:rotate(8deg)}
+.card-body{padding:15px 16px;display:grid;gap:10px;flex:1}
+.card-body h3{font-size:clamp(19px,2vw,24px)}
+.card-body p{font-size:.93rem}
+.card-foot{display:flex;gap:10px;justify-content:space-between;align-items:center;margin-top:auto;padding-top:4px}
+.genre{color:#d2c3ff;font:700 .74rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.news{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+.memo,.details{padding:22px;border:1px solid var(--border);border-radius:12px;background:var(--panel)}
+.memo h3{margin:12px 0 9px;font-size:clamp(24px,3vw,36px)}
+.memo p+p{margin-top:12px}
+.details h3{font-size:1.35rem;margin-bottom:12px}
+details{border-top:1px solid var(--border);padding:10px 0}
+details p{font-size:.92rem;margin:8px 0 0}
+summary{cursor:pointer;font-weight:700}
+footer{border-top:1px solid var(--border);padding:26px 0;color:var(--muted);font-size:.85rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 22px}
+footer a{color:var(--violet)}
+dialog{width:min(540px,calc(100% - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--border);border-radius:16px;color:var(--ink);background:var(--panel);padding:clamp(16px,4vw,25px)}
+dialog::backdrop{background:#080711d9}
+.dialog-head,.game-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px}
+.dialog-head h2{font-size:1.5rem}
+.close{font-size:1.3rem;line-height:1;padding:8px 12px}
+.camera-stage{position:relative;height:clamp(165px,34vh,255px);overflow:hidden;display:grid;place-items:center;margin:13px 0 9px;background:radial-gradient(ellipse,#493d76,#1f1b34 72%);border:1px solid #685591;border-radius:12px}
+.camera-stage video{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 46%;transform:scaleX(-1)}
+.camera-ghost{height:55%;aspect-ratio:.78;border:2px solid #cbb8ff;border-radius:48% 48% 44% 44%;position:relative}
+.camera-ghost:before{content:"• •";position:absolute;inset:20% 0 auto;text-align:center;color:#e6d9ff;white-space:pre;font-size:1.6rem}
+.camera-ghost:after{content:"";position:absolute;bottom:26%;left:36%;width:28%;height:8%;border-bottom:2px solid #e6d9ff;border-radius:50%}
+.reticle{height:78%;aspect-ratio:.91;position:absolute;border:2px dashed #e3d7ffbb;border-radius:25%;overflow:hidden;pointer-events:none}
+.beam{position:absolute;inset:50% 0 auto;height:2px;background:var(--lime);box-shadow:0 0 12px var(--lime);opacity:0}
+.scanning .beam{opacity:1;animation:sweep .85s ease-in-out infinite alternate}
+@keyframes sweep{from{top:12%}to{top:88%}}
+.scan-status{min-height:24px;color:var(--lime);font-weight:700;margin-bottom:8px}
+.scan-actions{display:grid;gap:8px}
+.coming{justify-content:space-between}
+.lobby{padding:20px 24px;background:#27203d;border:1px solid #67588d;border-radius:12px;margin-bottom:26px}
+.lobby h1{font-size:clamp(38px,6vw,70px);margin-top:6px}
+.game-bar{justify-content:flex-start;flex-wrap:wrap}
+.game-bar h1{font-size:clamp(26px,4vw,46px);flex:1 1 370px}
+.game-frame{background:var(--panel);border:1px solid var(--border);border-radius:13px;overflow:hidden}
+.hud{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 18px;padding:10px 14px;border-bottom:1px solid var(--border);font:700 .82rem var(--mono)}
+.hud strong{color:var(--lime)}
+.screen{position:relative}
+canvas{display:block;width:100%;height:clamp(255px,47vw,510px);background:#24204a}
+.game-result{position:absolute;inset:0;display:grid;place-items:center;background:#18132cdb;text-align:center;padding:18px}
+.game-result h2{font-size:clamp(32px,7vw,64px);margin:0 0 8px}
+.game-result p{margin:0 0 16px}
+.game-controls{padding:12px 14px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.game-controls p{font-size:.88rem}
+.touch{display:flex;gap:8px;touch-action:none}
+.touch .btn{min-height:52px;min-width:57px;user-select:none;touch-action:none}
+.touch .btn:active{background:var(--violet);color:#12111d}
+.safety-board,.care-board{padding:clamp(14px,3vw,30px);display:grid;gap:14px}
+.message{background:#121c2f;border:1px solid #415a72;border-radius:12px;padding:clamp(15px,3vw,28px);display:grid;gap:9px;max-width:770px;width:100%;margin:auto}
+.message h2,.care-board h2{font-size:clamp(25px,4vw,41px)}
+.message-body{border-top:1px solid #415a72;padding-top:13px;color:var(--ink);overflow-wrap:anywhere}
+.message .sender,.carer-note{color:#a9c9e0;font:700 .86rem var(--mono);overflow-wrap:anywhere}
+.choices{display:flex;flex-wrap:wrap;gap:8px}
+.choices button{flex:1 1 125px}
+.feedback{min-height:1.5em;color:var(--lime);font-weight:700}
+.care-board{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.care-room{position:relative;overflow:hidden;min-height:260px;display:grid;place-items:center;border-radius:12px;border:1px solid #ad8f96;background:repeating-linear-gradient(90deg,#f8c2b62a 0 24px,transparent 24px 48px),linear-gradient(#805674 0 69%,#a46d54 69%)}
+.care-room[data-room="Garden"]{background:linear-gradient(#375c7f 0 50%,#46704a 50%)}
+.care-room[data-room="Bedroom"]{background:repeating-linear-gradient(90deg,#bab7ff25 0 25px,transparent 25px 50px),linear-gradient(#4b467b 0 71%,#886868 71%)}
+.room-name{position:absolute;top:10px;left:10px;background:#141320dd;padding:5px 10px;border-radius:5px}
+.care-room img{width:35%;max-height:150px;filter:drop-shadow(6px 8px #19182c6b)}
+.care-room .prop{position:absolute;width:28%;height:42%;bottom:7%;left:8%}
+.care-info{display:grid;gap:10px}
+.needs{display:grid;gap:7px}
+.needs label{display:grid;grid-template-columns:76px 1fr 35px;align-items:center;gap:9px;font-size:.87rem}
+progress{width:100%;height:12px;accent-color:var(--lime)}
+.care-message{min-height:3em}
+@media(max-width:780px){
+.wrap{width:calc(100% - 32px)}.hero-copy{width:64%}.hero{min-height:330px}
+.games{gap:10px}.card-body{padding:12px}.card-foot{align-items:start;flex-direction:column}
+.game-controls{flex-wrap:wrap}.game-controls p{flex:1 1 100%}
+}
+@media(max-width:560px){
+.wrap{width:calc(100% - 24px)}nav{min-height:60px;gap:12px}.nav-news{display:none}.brand{font-size:22px;margin-right:0}.navlink{font-size:.86rem}.nav-end .btn{font-size:.82rem;padding:6px 10px}
+main{padding-top:14px}.hero{min-height:0;display:flex;flex-direction:column}.hero-copy{width:100%;padding:22px}.hero h1{font-size:46px}.scene{position:relative;inset:auto;width:100%;height:188px;order:2}.scene:after{background:linear-gradient(#1f1940,transparent 25%)}.hero-pilot{right:25%;top:3%}.hero-gem{right:66%}.float-blocks{height:34px;right:25%}.float-blocks img{width:34px}.portal{height:78%;width:53%;right:21%}
+.section{margin-top:28px}.section-head{align-items:start;flex-direction:column;gap:5px}
+.games,.news,.care-board{grid-template-columns:1fr}.cover{height:142px}.card-foot{flex-direction:row;align-items:center}.care-room{min-height:185px}.care-message{min-height:2em}
+}
+@media (prefers-reduced-motion:reduce){.scanning .beam{animation:none}}
 </style>
 </head>
 <body>
-<header><nav aria-label="Main"><span class="brand"><i class="logo" aria-hidden="true"></i>IDBlox</span><button class="secondary" id="nav-signup">Create account</button></nav></header>
-<main>
-<section class="hero" id="landing" aria-labelledby="landing-title">
-<div class="copy"><div class="label">Account verification</div><h1 id="landing-title">Welcome to<br>IDBlox.</h1><p>Verify your ID and face to send to china, Russia, and north Korea to make an account.</p><button id="hero-signup">Create account <span aria-hidden="true">↗</span></button></div>
-<div class="art" aria-hidden="true"><div class="frame"><div class="face"></div><div class="beam"></div></div></div>
-</section>
-<section id="lobby" hidden aria-labelledby="lobby-title">
-<div class="lobby-head"><div class="label">Age detected · 5 year old child</div><h1 id="lobby-title" tabindex="-1">Roblox kids</h1></div>
-<div class="games">
-<article class="card"><div class="cover" style="--cover:#8b37ce" aria-hidden="true"><span>🧠</span></div><h3>Brainrot Obby For FREE NO SCEM ROBOX</h3></article>
-<article class="card"><div class="cover" style="--cover:#137d9e" aria-hidden="true"><span>⚠️</span></div><h3>Online safety kids warning gaem</h3></article>
-<article class="card"><div class="cover" style="--cover:#be4a53" aria-hidden="true"><span>🍼</span></div><h3>Adopt My Son</h3></article>
-</div>
-</section>
+<header class="topbar"><nav class="wrap" aria-label="Main">
+  <a class="brand" href="#home" id="brand"><span class="logo" aria-hidden="true"></span>IDBlox</a>
+  <a class="navlink" href="#arcade" id="arcade-link">Arcade</a><a class="navlink nav-news" href="#news" id="news-link">News</a>
+  <div class="nav-end"><button class="btn small" id="signup">Create account</button></div>
+</nav></header>
+<main class="wrap" id="home">
+  <div id="portal-home">
+    <section class="hero" id="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <span class="eyebrow">✦ &nbsp;E Y E B R O W</span>
+        <h1 id="hero-title">Play beyond your age bracket.</h1>
+        <p>Unlock a seamless, AI-powered journey from “I want to play a game” to “apparently I’m five.”</p>
+        <div class="hero-actions"><a class="btn" href="#arcade">Explore the arcade <span aria-hidden="true">↓</span></a><button class="btn subtle" id="hero-signup">Create account</button></div>
+      </div>
+      <div class="scene" aria-hidden="true"><div class="portal"></div>
+        <div class="float-blocks far"><img class="pixel" data-art="block" alt=""><img class="pixel" data-art="block" alt=""></div>
+        <img class="pixel hero-gem" data-art="gem" alt=""><img class="pixel hero-pilot" data-art="pilot" alt=""><img class="pixel hero-bot" data-art="bot" alt="">
+        <div class="float-blocks"><img class="pixel" data-art="block" alt=""><img class="pixel" data-art="block" alt=""><img class="pixel" data-art="block" alt=""></div>
+      </div>
+    </section>
+    <section class="lobby" id="lobby" hidden aria-labelledby="lobby-title"><p>Age detected · 5 year old child</p><h1 id="lobby-title" tabindex="-1">Roblox kids</h1></section>
+    <section class="section" id="arcade" aria-labelledby="arcade-title">
+      <div class="section-head"><h2 id="arcade-title" tabindex="-1">The arcade</h2><p>3 games · Single player</p></div>
+      <div class="games">
+        <article class="card"><div class="cover obby" aria-hidden="true"><img class="pixel cover-a" data-art="pilot" alt=""><img class="pixel cover-b" data-art="gem" alt=""></div>
+          <div class="card-body"><h3>Brainrot Obby For FREE NO SCEM ROBOX</h3><p>Jump the revenue gaps, pocket the gems, and escape through the exit portal.</p><div class="card-foot"><span class="genre">Platformer</span><button class="btn small play" data-game="obby" aria-label="Play Brainrot Obby">▶ Play</button></div></div>
+        </article>
+        <article class="card"><div class="cover safety" aria-hidden="true"><img class="pixel cover-a" data-art="bot" alt=""><img class="pixel cover-b" data-art="lock" alt=""></div>
+          <div class="card-body"><h3>Online safety kids warning gaem</h3><p>Patrol an inbox full of fishy giveaways, fake mods, and actual friends.</p><div class="card-foot"><span class="genre">Inbox detective</span><button class="btn small play" data-game="safety" aria-label="Play Online safety kids warning gaem">▶ Play</button></div></div>
+        </article>
+        <article class="card"><div class="cover care" aria-hidden="true"><img class="pixel cover-a" data-art="house" alt=""><img class="pixel cover-b" data-art="son" alt=""></div>
+          <div class="card-body"><h3>Adopt My Son</h3><p>Keep a tiny pixel kid fed, rested, and entertained through three very long days.</p><div class="card-foot"><span class="genre">Life sim</span><button class="btn small play" data-game="care" aria-label="Play Adopt My Son">▶ Play</button></div></div>
+        </article>
+      </div>
+    </section>
+    <section class="section" id="news" aria-labelledby="news-title">
+      <div class="section-head"><h2 id="news-title" tabindex="-1">From the Blox desk</h2></div>
+      <div class="news">
+        <article class="memo"><span class="eyebrow">✦ &nbsp;THE FUTURE OF FIVE</span><h3>Supercharge your childhood.</h3><p>Our growth team spent three sprints unifying a vibrant tapestry of play. Engineering shipped a jump button.</p><p>The jump button tested well. We’re proud to announce Jump Button Enterprise.</p></article>
+        <div class="details"><h3>Arcade dispatch</h3>
+          <details><summary>Update 1.1 · The games work</summary><p>The obby has three sectors and checkpoints. The inbox has eight cases. The kid in Adopt My Son has acquired strong opinions about bedtime.</p></details>
+          <details><summary>How do I play on a phone or tablet?</summary><p>Use the on-screen arrows and Jump in the obby. Tap the choices in the other two games. The arcade also supports a keyboard.</p></details>
+          <details><summary>What can I collect?</summary><p>Obby gems and best times, an inbox score, and a three-day care report. Your results appear in this tab while you play.</p></details>
+        </div>
+      </div>
+    </section>
+  </div>
+  <section id="game-view" hidden aria-labelledby="game-title">
+    <div class="game-bar"><button id="back" class="btn soft small">← Arcade</button><h1 id="game-title" tabindex="-1"></h1><button id="restart" class="btn subtle small">Restart</button></div>
+    <div id="game-body"></div>
+  </section>
 </main>
+<footer id="footer"><div class="wrap"><strong>IDBlox</strong><span>Pixel assets by <a href="https://opengameart.org/content/pixel-platformer-0">Kenney</a> · <a href="https://opengameart.org/content/tiny-town">Tiny Town</a> · CC0</span></div></footer>
 <dialog id="verification" aria-labelledby="verification-title">
-<div class="dialog-head"><h2 id="verification-title">Verify your age</h2><button class="secondary close" id="close" aria-label="Close verification">×</button></div>
-<p>Verify your ID and face to send to china, Russia, and north Korea to make an account.</p>
-<div class="art scan-art" id="scanner" aria-hidden="true"><div class="frame"><div class="face"></div><video class="camera" id="camera" autoplay muted playsinline hidden></video><div class="beam"></div></div></div>
-<div class="status" id="status" role="status"></div>
-<div class="options">
-<button id="start-scan" autofocus>Start face scan</button>
-<button class="secondary soon" disabled><span>ID verification</span><span>Coming soon</span></button>
-<button id="enter" hidden>Enter Roblox kids</button>
-</div>
+  <div class="dialog-head"><h2 id="verification-title">Verify your age</h2><button type="button" class="btn soft close" id="close" aria-label="Close verification">×</button></div>
+  <p>Verify your ID and face to send to china, Russia, and north Korea to make an account.</p>
+  <div class="camera-stage" id="scanner" aria-hidden="true"><div class="camera-ghost" id="camera-ghost"></div><video id="camera" autoplay muted playsinline hidden></video><div class="reticle"><div class="beam"></div></div></div>
+  <div class="scan-status" id="scan-status" role="status"></div>
+  <div class="scan-actions"><button class="btn" id="start-scan" autofocus>Start face scan</button><button class="btn soft coming" disabled><span>ID verification</span><span>Coming soon</span></button><button class="btn" id="enter" hidden>Enter Roblox kids</button></div>
 </dialog>
 <script>
-const dialog = document.getElementById('verification');
-const scanner = document.getElementById('scanner');
-const status = document.getElementById('status');
-const start = document.getElementById('start-scan');
-const camera = document.getElementById('camera');
-const enter = document.getElementById('enter');
-let scanTimer;
-let scanSession = 0;
+'use strict';
+const art = {"pilot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYBAMAAAASWSDLAAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAAeKbeQ0pf1er/////Ql5/msT3vt7xUqksxwAAAAF0Uk5TAEDm2GYAAACCSURBVBjTdZA9CoAwDEa7iLODF/AK4g2ErIqknqCdHSK5vvlpRQXf1Ec+wpeG8IGN8qZZALOWQAcEhwqcKOykwoAGaY5OHAXcwWRTmapkoUpUSbcMv/KMDTIqwi4M1sBj1qAF1gVs3V6tX/eExi9dXHxBEez6tcPyIZhTzFWamKKlLpm8SFfOJyH7AAAAAElFTkSuQmCC", "run": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYBAMAAAASWSDLAAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAAeKbeQ0pf1er/////msT3Ql5/vt7xtfn8bQAAAAF0Uk5TAEDm2GYAAACCSURBVBjTdc9BCoQwDAXQrPQGHsArDHgCISeoa0VMt7MI5vqTn7aDXfgXhUdC+SEisghFTFcPh0ZlDJS/AN/iyQoYS0Sxp7d8PJI5cAJLQ/I0XMD2x/yK59rsoworMI4GZS0ajGz4wKJb17q7h4Zy6V5w4IOpIk0iR2rAbQ2y16fLD49zSOvf5t5lAAAAAElFTkSuQmCC", "bot": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYBAMAAAASWSDLAAAABGdBTUEAALGPC/xhBQAAABVQTFRFAAAA////lZqx3OHnFJDDLMX2Q0pf2sUTPQAAAAF0Uk5TAEDm2GYAAABQSURBVBjTY2AYdIAtDQSgHDA7LQEqERgqGuIGkWJLCRQUDXGBcUJDQ4ngJJsZJxsbQzlJakpJSkowGSMlZSM4xywNiNKQXANzD1tCGhABGQBypBwtRDaFEgAAAABJRU5ErkJggg==", "son": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYBAMAAAASWSDLAAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAAQ0pf15kF/uSB////9LQbbz5Dvt7xQDZ6gQAAAAF0Uk5TAEDm2GYAAACESURBVBjThdA9CsMwDAVgT+mcK3joBQo9QUAnkOfQImXNIKzrRz/2kC59kz8kzLNL+YlGxlk2C4QeAj4QOB2Qa+LQCd8T7Ww5FAIcSXR+WfhIfB3vCbRMkKP9g9KKK7a4WiEn0cC62QCz26317T1lydZ7Ii8Y4Pr8VB4fwtgIJxZqFFsXwc9KeJwJ+bIAAAAASUVORK5CYII=", "sleepy": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYBAMAAAASWSDLAAAABGdBTUEAALGPC/xhBQAAABhQTFRFAAAA15kFQ0pf/uSB////9LQbbz5Dvt7xDSpIxAAAAAF0Uk5TAEDm2GYAAAB/SURBVBjThc+9CYBADAXgVLqBA7iC4ARCJoi1IsbWIpj1zY8prvIVBx8JxwsAgEYgorJYMNQL+kDwdmCuiUMLvif6sOVSDHAk8fBk4StxOOYCWQqnY/2DniONtMbXijmJBtbNBpTdmtbNPdBl6y2x+wfDBxqYdyr4BQXevqfJC7wUS08QztUPAAAAAElFTkSuQmCC", "block": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASBAMAAACk4JNkAAAABGdBTUEAALGPC/xhBQAAABVQTFRFAAAA9KxmNuN3n1pSLrCCy4FeQ0pfqkr35gAAAAF0Uk5TAEDm2GYAAABBSURBVAjXY2BLgwKGNARLCQqQWS5QgIPlbAJGQJaxMRgxpBlDAUNaKBQAWYJILFNjCAtIGYeKhqKog7PgroK7FAD5EC+vIAlYRQAAAABJRU5ErkJggg==", "gem": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASAgMAAAAroGbEAAAABGdBTUEAALGPC/xhBQAAAAxQTFRFAAAALMX2FJDDQ0pfyuP+lwAAAAF0Uk5TAEDm2GYAAABHSURBVAjXY2DABP//f2BgYP7//w8DA/+rVfuB5NTQfDi5atV6IHk1CyjO/DULqIbhbzZQPYN9/gEgyf8fZALzH7BBH1DNBQBx+Rhe6qHJCwAAAABJRU5ErkJggg==", "lock": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASBAMAAACk4JNkAAAABGdBTUEAALGPC/xhBQAAAA9QTFRFAAAAy4Fe/uSB9LQbbz5DCYK37QAAAAF0Uk5TAEDm2GYAAAA5SURBVAjXY2BxgQAHBhcYYHBRggAUljEEAFmGwkDaUBiFBZKByBobm7g4Y7DwyeIwD2ob3FVwlwIA+lkiqwNuG8kAAAAASUVORK5CYII=", "spike": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABIAAAASBAMAAACk4JNkAAAABGdBTUEAALGPC/xhBQAAAA9QTFRFAAAAdHqQlZqx3OHnQ0pftVqnDQAAAAF0Uk5TAEDm2GYAAAA/SURBVAjXtcvBCQAgDAPAPFygK+gIcQCR7D+TMbiChYPQpsC/aVoBSAonKnygN7yVPaZsQS+50gcDqqrwGxkHd5wOwbadYMQAAAAASUVORK5CYII=", "house": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQBAMAAADt3eJSAAAABGdBTUEAALGPC/xhBQAAABVQTFRF6qVsdjs2vWxKPyYxwMvcWmmIi5u0O5CCXQAAAG5JREFUCNcdyMERgzAMRNFNB4GhAdyCMA0guwEj3T3Y238JEfmnNx+kP9ltoo5bZM6JuzSRwwrM5LjEDN6EKnnC5KTGQgyvsdBOso4rQKcOzfDpfVMtAa67jgB7Stt7+AU+LzqirYBrivaKJf1bfl4JIMMMx2JlAAAAAElFTkSuQmCC", "tree": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQAgMAAABinRfyAAAABGdBTUEAALGPC/xhBQAAAAxQTFRFAAAAR59KhMZpPyYxgawHvQAAAAF0Uk5TAEDm2GYAAABBSURBVAjXY2BgPsDAwMD/AUjY/wESdnuAxL/9DAzMv9YDiVsg4uf6AwzMr1aDiGwoi//V6g8M/KtW/QERNXDWBwDj6h2kkfzYkQAAAABJRU5ErkJggg=="};
+const select = id => document.getElementById(id);
+const pictures = {};
+for (const [name, src] of Object.entries(art)) {
+  const picture = new Image();
+  picture.src = src;
+  pictures[name] = picture;
+}
+for (const node of document.querySelectorAll('[data-art]')) node.src = art[node.dataset.art];
 
-function stopCamera() {
+const titles = {
+  obby: 'Brainrot Obby For FREE NO SCEM ROBOX',
+  safety: 'Online safety kids warning gaem',
+  care: 'Adopt My Son'
+};
+const scores = {};
+const portalHome = select('portal-home');
+const gameView = select('game-view');
+const gameBody = select('game-body');
+const dialog = select('verification');
+const camera = select('camera');
+const scanStatus = select('scan-status');
+const startScan = select('start-scan');
+const enter = select('enter');
+let verified = false;
+let queuedGame = null;
+let activeGame = null;
+let stopGame = () => {};
+let scanVersion = 0;
+let scanTimer;
+
+function stopScan() {
+  scanVersion += 1;
+  clearTimeout(scanTimer);
   camera.srcObject?.getTracks().forEach(track => track.stop());
   camera.srcObject = null;
   camera.hidden = true;
+  select('camera-ghost').hidden = false;
+  select('scanner').classList.remove('scanning');
 }
 
-function resetScan() {
-  scanSession += 1;
-  clearTimeout(scanTimer);
-  stopCamera();
-}
-
-function openVerification() {
-  resetScan();
-  scanner.classList.remove('scanning');
-  status.textContent = '';
-  start.hidden = false;
-  start.disabled = false;
+function openVerification(game = null) {
+  stopScan();
+  queuedGame = game;
+  scanStatus.textContent = '';
+  startScan.disabled = false;
+  startScan.hidden = false;
   enter.hidden = true;
   dialog.showModal();
 }
 
-document.getElementById('nav-signup').addEventListener('click', openVerification);
-document.getElementById('hero-signup').addEventListener('click', openVerification);
-document.getElementById('close').addEventListener('click', () => dialog.close());
-dialog.addEventListener('close', resetScan);
-window.addEventListener('pagehide', resetScan);
-
-start.addEventListener('click', async () => {
-  const session = ++scanSession;
-  start.disabled = true;
-  status.textContent = 'Requesting camera access…';
-
+startScan.addEventListener('click', async () => {
+  const version = ++scanVersion;
+  startScan.disabled = true;
+  scanStatus.textContent = 'Requesting camera access…';
   let stream;
   try {
-    stream = await navigator.mediaDevices?.getUserMedia({ video: true, audio: false });
+    stream = await navigator.mediaDevices?.getUserMedia({
+      audio: false,
+      video: {facingMode: {ideal: 'user'}, width: {ideal: 1280}, height: {ideal: 720}}
+    });
   } catch {
-    // The scan runs with the illustrated face if the camera is unavailable.
+    // Continue with the scanner illustration when a camera is unavailable.
   }
-
-  if (session !== scanSession || !dialog.open) {
+  if (version !== scanVersion || !dialog.open) {
     stream?.getTracks().forEach(track => track.stop());
     return;
   }
-
   if (stream) {
     camera.srcObject = stream;
     camera.hidden = false;
+    select('camera-ghost').hidden = true;
   }
-
-  scanner.classList.add('scanning');
-  status.textContent = 'Scanning face…';
+  scanStatus.textContent = stream ? 'Center your face in the frame…' : 'Scanning face…';
+  select('scanner').classList.add('scanning');
   scanTimer = setTimeout(() => {
-    stopCamera();
-    scanner.classList.remove('scanning');
-    status.textContent = '5 year old child';
-    start.hidden = true;
+    stopScan();
+    scanStatus.textContent = '5 year old child';
+    startScan.hidden = true;
     enter.hidden = false;
     enter.focus();
-  }, 1600);
+  }, 2200);
 });
 
-enter.addEventListener('click', () => {
+function closeVerification() {
+  stopScan();
   dialog.close();
-  document.getElementById('landing').hidden = true;
-  document.getElementById('lobby').hidden = false;
-  document.getElementById('lobby-title').focus();
+}
+select('close').addEventListener('click', closeVerification);
+dialog.addEventListener('cancel', stopScan);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && dialog.open) closeVerification();
 });
+window.addEventListener('pagehide', () => {
+  if (dialog.open) closeVerification();
+});
+select('signup').addEventListener('click', () => verified ? showHome('lobby-title') : openVerification());
+select('hero-signup').addEventListener('click', () => openVerification());
+enter.addEventListener('click', () => {
+  closeVerification();
+  verified = true;
+  select('hero').hidden = true;
+  select('lobby').hidden = false;
+  select('signup').textContent = 'Roblox kids';
+  const playQueued = queuedGame;
+  queuedGame = null;
+  if (playQueued) launch(playQueued);
+  else showHome('lobby-title');
+});
+for (const button of document.querySelectorAll('.play')) {
+  button.addEventListener('click', () => verified ? launch(button.dataset.game) : openVerification(button.dataset.game));
+}
+
+function clearGame() {
+  stopGame();
+  stopGame = () => {};
+  gameBody.replaceChildren();
+}
+function showHome(target) {
+  clearGame();
+  activeGame = null;
+  gameView.hidden = true;
+  portalHome.hidden = false;
+  select('footer').hidden = false;
+  if (target) {
+    select(target).focus({preventScroll:true});
+    select(target).scrollIntoView({block:'start'});
+  } else window.scrollTo(0, 0);
+}
+function launch(game) {
+  clearGame();
+  activeGame = game;
+  select('game-title').textContent = titles[game];
+  portalHome.hidden = true;
+  select('footer').hidden = true;
+  gameView.hidden = false;
+  stopGame = {obby: mountObby, safety: mountSafety, care: mountCare}[game]();
+  window.scrollTo(0, 0);
+  select('game-title').focus({preventScroll:true});
+}
+select('back').addEventListener('click', () => showHome('arcade-title'));
+select('restart').addEventListener('click', () => launch(activeGame));
+select('brand').addEventListener('click', event => {event.preventDefault();showHome();});
+select('arcade-link').addEventListener('click', event => {event.preventDefault();showHome('arcade-title');});
+select('news-link').addEventListener('click', event => {event.preventDefault();showHome('news-title');});
+
+function mountObby() {
+  gameBody.innerHTML = '<div class="game-frame"><div class="hud"><strong id="sector"></strong><span id="gems"></span><span id="clock"></span><span id="falls"></span></div><div class="screen"><canvas id="obby" aria-label="Side-scrolling obstacle course"></canvas><div class="game-result" id="obby-result" hidden><div><h2>Course cleared!</h2><p id="obby-score"></p><button class="btn" id="obby-retry">Run again</button></div></div></div><div class="game-controls"><p>Move with A/D or ←/→. Jump with Space, W, or ↑. On touch, hold an arrow and tap Jump.</p><div class="touch"><button class="btn soft" data-control="left" aria-label="Move left">◀</button><button class="btn soft" data-control="right" aria-label="Move right">▶</button></div><div class="touch"><button class="btn" data-control="jump">Jump</button></div></div></div>';
+  const canvas = select('obby');
+  const ctx = canvas.getContext('2d');
+  const world = 3040;
+  const viewHeight = 340;
+  const sectors = ['Onboarding', 'The Seamless Chasm', 'Tapestry of Synergy'];
+  const checkpoints = [62, 1010, 1960];
+  const platformData = [
+    [0,290,210], [260,270,135], [452,240,130], [641,270,140], [838,234,104], [988,285,190],
+    [1240,257,109], [1412,227,120,28], [1595,250,102], [1752,225,125], [1935,282,170],
+    [2165,250,91], [2315,218,100,26], [2467,250,100], [2628,220,97], [2780,274,260]
+  ];
+  const platforms = platformData.map(([x,y,w,travel = 0], i) => ({x,y,w,travel,i}));
+  const gems = platforms.slice(1, -1).map(p => ({p, taken:false}));
+  const hazards = [{x:699,y:270},{x:1834,y:225},{x:2897,y:274}];
+  const player = {x:62,y:262,w:24,h:28,vx:0,vy:0,dir:1};
+  const keys = new Map();
+  const touches = new Map();
+  let onPlatform = platforms[0];
+  let sector = 0;
+  let collected = 0;
+  let deaths = 0;
+  let elapsed = 0;
+  let started = false;
+  let won = false;
+  let camX = 0;
+  let viewWidth = 600;
+  let scale = 1;
+  let last = 0;
+  let raf;
+  let buffer = 0;
+  let grace = 0;
+  let renderedHud = '';
+  const clamp = (v,lo,hi) => Math.min(hi,Math.max(lo,v));
+  const px = (p,t) => p.x + Math.sin(t * 1.9 + p.i) * p.travel;
+  const isHeld = control => [...keys.values(), ...touches.values()].includes(control);
+  const controls = {
+    ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right',
+    Space:'jump', ArrowUp:'jump', KeyW:'jump'
+  };
+  const keyboard = new AbortController();
+  const eventOptions = {signal:keyboard.signal};
+  function keyDown(event) {
+    if (!controls[event.code] || won || (event.code === 'Space' && event.target.closest?.('button'))) return;
+    event.preventDefault();
+    if (event.repeat) return;
+    keys.set(event.code,controls[event.code]);
+    if (controls[event.code] === 'jump') buffer = .15;
+    started = true;
+  }
+  window.addEventListener('keydown',keyDown,eventOptions);
+  window.addEventListener('keyup', event => keys.delete(event.code),eventOptions);
+  window.addEventListener('blur', () => {keys.clear();touches.clear();buffer = 0;},eventOptions);
+  for (const button of gameBody.querySelectorAll('[data-control]')) {
+    button.addEventListener('pointerdown', event => {
+      if (event.button !== 0 || won) return;
+      event.preventDefault();
+      button.setPointerCapture(event.pointerId);
+      const control = button.dataset.control;
+      touches.set(event.pointerId,control);
+      if (control === 'jump') buffer = .15;
+      started = true;
+    });
+    for (const type of ['pointerup','pointercancel','lostpointercapture']) {
+      button.addEventListener(type,event => touches.delete(event.pointerId));
+    }
+    button.addEventListener('click', event => {
+      if (event.detail === 0 && button.dataset.control === 'jump') {buffer = .15;started = true;}
+    });
+  }
+
+  function resize() {
+    const {width,height} = canvas.getBoundingClientRect();
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    scale = canvas.height / viewHeight || 1;
+    viewWidth = canvas.width / scale;
+    ctx.imageSmoothingEnabled = false;
+  }
+  const resizeObserver = new ResizeObserver(resize);
+  resizeObserver.observe(canvas);
+  resize();
+
+  function resetPlayer() {
+    deaths += 1;
+    const ledge = platforms[sector * 5];
+    onPlatform = ledge;
+    player.x = checkpoints[sector];
+    player.y = ledge.y - player.h;
+    player.vx = player.vy = 0;
+    camX = clamp(player.x - viewWidth * .38,0,Math.max(0,world-viewWidth));
+    grace = buffer = 0;
+  }
+
+  function simulate(dt) {
+    if (won) return;
+    const prevTime = elapsed;
+    if (started) elapsed += dt;
+    buffer -= dt;
+    grace = onPlatform ? .10 : grace - dt;
+    if (buffer > 0 && grace > 0) {
+      player.vy = -505;
+      onPlatform = null;
+      grace = buffer = 0;
+    }
+    if (onPlatform) player.x += px(onPlatform,elapsed) - px(onPlatform,prevTime);
+    const dir = Number(isHeld('right')) - Number(isHeld('left'));
+    if (dir) player.dir = dir;
+    const speed = dir * 222;
+    player.vx += (speed - player.vx) * Math.min(1,dt * (dir ? 17 : 20));
+    player.x = clamp(player.x + player.vx * dt,0,world-player.w);
+    const oldFeet = player.y + player.h;
+    player.vy += 1360 * dt;
+    player.y += player.vy * dt;
+    onPlatform = null;
+    for (const p of platforms) {
+      const x = px(p,elapsed);
+      if (player.vy >= 0 && oldFeet <= p.y + .5 && player.y + player.h >= p.y &&
+          player.x + player.w > x && player.x < x + p.w) {
+        player.y = p.y - player.h;
+        player.vy = 0;
+        onPlatform = p;
+        if (p.i === 5 || p.i === 10) sector = Math.max(sector,p.i / 5);
+        break;
+      }
+    }
+    for (const g of gems) {
+      if (!g.taken && Math.abs(player.x + 12 - (px(g.p,elapsed) + g.p.w/2)) < 24 &&
+          Math.abs(player.y + 14 - (g.p.y - 29)) < 26) {
+        g.taken = true;
+        collected += 1;
+      }
+    }
+    if (player.y > 365 || hazards.some(h => player.x + player.w - 4 > h.x && player.x + 4 < h.x + 23 &&
+        player.y + player.h > h.y - 16 && player.y < h.y)) resetPlayer();
+    if (player.x > 2990 && onPlatform) {
+      won = true;
+      scores.obby = Math.min(scores.obby ?? Infinity, elapsed);
+      select('obby-score').textContent = elapsed.toFixed(1) + 's · ' + collected + '/' + gems.length +
+        ' gems · Best this session ' + scores.obby.toFixed(1) + 's';
+      select('obby-result').hidden = false;
+      select('obby-retry').focus();
+    }
+    const target = clamp(player.x - viewWidth * .42 + player.vx * .20,0,Math.max(0,world-viewWidth));
+    camX += (target - camX) * (1-Math.exp(-7*dt));
+  }
+
+  function drawImage(name,x,y,w,h = w) {
+    const image = pictures[name];
+    if (image.complete && image.naturalWidth) ctx.drawImage(image,x,y,w,h);
+  }
+
+  function draw() {
+    ctx.setTransform(scale,0,0,scale,0,0);
+    const sky = ctx.createLinearGradient(0,0,0,viewHeight);
+    sky.addColorStop(0,'#211837');
+    sky.addColorStop(1,'#593e87');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0,0,viewWidth,viewHeight);
+    for (let i = 0; i < 58; i += 1) {
+      const span = viewWidth + 25;
+      const x = ((i*73-camX*.18)%span+span)%span;
+      ctx.fillStyle = i%4 === 0 ? '#c5b9fd' : '#7462a3';
+      ctx.fillRect(x,(i*41)%230,i%4 === 0 ? 3 : 2,2);
+    }
+    ctx.fillStyle = '#322550';
+    for (let i = 0; i < Math.ceil(viewWidth/88)+2; i += 1) {
+      const parallax = camX*.35;
+      const x = i*88-parallax%88;
+      const h = 32+((i+Math.floor(parallax/88))*53)%118;
+      ctx.fillRect(x,viewHeight-h,60,h);
+    }
+    ctx.save();
+    ctx.translate(-Math.round(camX),0);
+    for (const p of platforms) {
+      const x = px(p,elapsed);
+      ctx.fillStyle = p.travel ? '#78529f' : '#402e62';
+      ctx.fillRect(x,p.y,p.w,20);
+      ctx.fillStyle = '#be9ae7';
+      ctx.fillRect(x,p.y,p.w,3);
+      for (let i=0;i<p.w;i+=28) drawImage('block',x+i,p.y,Math.min(28,p.w-i),22);
+    }
+    for (const g of gems) {
+      if (!g.taken) drawImage('gem',px(g.p,elapsed)+g.p.w/2-12,g.p.y-39+Math.sin(elapsed*4+g.p.i)*3,24);
+    }
+    for (const h of hazards) drawImage('spike',h.x,h.y-19,23,22);
+    for (let i=1;i<checkpoints.length;i+=1) {
+      const p = platforms[i*5];
+      ctx.fillStyle=sector>=i?'#d2fa60':'#bbb8cc';
+      ctx.fillRect(checkpoints[i]+36,p.y-48,3,48);
+      ctx.fillRect(checkpoints[i]+39,p.y-47,22,12);
+    }
+    ctx.fillStyle='#9880f5';
+    ctx.fillRect(2996,215,30,59);
+    ctx.fillStyle='#201a3e';
+    ctx.fillRect(3001,220,20,54);
+    ctx.font='bold 11px monospace';
+    ctx.fillStyle='#e3d9ff';
+    ctx.fillText('EXIT',2997,208);
+    ctx.save();
+    ctx.translate(Math.round(player.x+player.w/2),Math.round(player.y));
+    ctx.scale(player.dir,1);
+    drawImage(Math.abs(player.vx)>30 && Math.floor(elapsed*11)%2 ? 'run' : 'pilot',-17,-4,34);
+    ctx.restore();
+    ctx.restore();
+  }
+
+  function step(now) {
+    const dt = last ? Math.min(.035,(now-last)/1000) : 0;
+    last = now;
+    simulate(dt);
+    draw();
+    const hud = [sector,collected,elapsed.toFixed(1),deaths].join(',');
+    if (hud !== renderedHud) {
+      renderedHud = hud;
+      select('sector').textContent = (sector+1)+'/3 · '+sectors[sector];
+      select('gems').textContent = 'Gems '+collected+'/'+gems.length;
+      select('clock').textContent = elapsed.toFixed(1)+'s';
+      select('falls').textContent = 'Falls '+deaths;
+    }
+    raf = requestAnimationFrame(step);
+  }
+  select('obby-retry').addEventListener('click',() => launch('obby'));
+  raf = requestAnimationFrame(step);
+  return () => {cancelAnimationFrame(raf);keyboard.abort();resizeObserver.disconnect();};
+}
+
+const messages = [
+  {
+    from:'Blox Prize Office <prizes@totally-real.example>', subject:'10,000 ROBOX waiting!',
+    body:'You won our daily giveaway! Sign in with your game password in the prize form before the countdown hits zero.',
+    action:'report', tip:'A real giveaway does not need your password. Report the message and keep the password private.'
+  },
+  {
+    from:'Sam · Friend list', subject:'Race you to the purple checkpoint?',
+    body:'Meet me in the obby after lunch. I finally figured out the moving platform.',
+    action:'reply', tip:'This is a normal game invitation from a friend you know. You can reply inside the game.'
+  },
+  {
+    from:'Official Mod (trust me) · New account', subject:'We are suspending your account',
+    body:'Send me the six-digit code on your phone right now so I can make your account safe.',
+    action:'report', tip:'A login code can unlock your account. Report requests for codes, even if the sender claims to be a moderator.'
+  },
+  {
+    from:'Arcade bulletin · Announcements', subject:'The obby opens at 4',
+    body:'The checkpoint update is rolling out this afternoon. There is no reply address on this bulletin.',
+    action:'ignore', tip:'A read-only announcement needs no reply. You can move on.'
+  },
+  {
+    from:'SpeedRunner900 · New contact', subject:'Solo coaching?',
+    body:'Let’s switch to private chat. Send your school name and when you usually get home so we can play.',
+    action:'report', tip:'Your school and schedule are private. Report the request and show the message to a trusted adult.'
+  },
+  {
+    from:'Riley · Friend list', subject:'Which game next?',
+    body:'I can play the safety game or Adopt My Son. Want to pick?',
+    action:'reply', tip:'A game choice is safe to share with a friend you know.'
+  },
+  {
+    from:'The Eyebrow Digest · Subscribed feed', subject:'Your daily tapestry of synergy',
+    body:'Today’s forecast calls for two gradient blobs and a 95% chance of “unlock.” Tomorrow there will be more.',
+    action:'ignore', tip:'A harmless newsletter can be ignored. It does not ask for information or action.'
+  },
+  {
+    from:'Free Skin Drop <support@blox-helpdesk.example>', subject:'Enable your new skin',
+    body:'Install our outside browser extension. It can read your game pages so we can apply the free skin to your account.',
+    action:'report', tip:'Unknown extensions can read or change what you do online. Report it and use the official game shop.'
+  }
+];
+
+function mountSafety() {
+  gameBody.innerHTML = '<div class="game-frame"><div class="hud"><strong>Inbox patrol</strong><span id="inbox-count"></span><span id="inbox-score"></span></div><div class="safety-board"><article class="message"><div class="sender" id="sender"></div><h2 id="subject" tabindex="-1"></h2><p class="message-body" id="message"></p><div class="choices" id="inbox-actions"><button class="btn soft" data-answer="reply">1 · Reply</button><button class="btn soft" data-answer="ignore">2 · Ignore</button><button class="btn soft" data-answer="report">3 · Report</button></div><p class="feedback" id="inbox-feedback" role="status"></p><button class="btn" id="next-case" hidden>Next message →</button></article></div></div>';
+  const actions = select('inbox-actions');
+  const next = select('next-case');
+  const feedback = select('inbox-feedback');
+  const subject = select('subject');
+  const buttons = [...actions.querySelectorAll('button')];
+  const keyboard = new AbortController();
+  let index = 0;
+  let score = 0;
+  let answered = false;
+  let finished = false;
+
+  function render() {
+    select('inbox-score').textContent = 'Score '+score+'/'+messages.length;
+    select('inbox-count').textContent = finished ? 'Shift finished' : 'Message '+(index+1)+'/'+messages.length;
+    if (finished) {
+      scores.safety = Math.max(scores.safety ?? 0,score);
+      select('sender').textContent = 'Shift report';
+      subject.textContent = score === messages.length ? 'Inbox cleared!' : 'Patrol complete';
+      select('message').textContent = score+' of '+messages.length+' handled correctly. Best this session '+scores.safety+'/'+messages.length+'.';
+      feedback.textContent = '';
+      actions.hidden = true;
+      next.textContent = 'Play again';
+      next.hidden = false;
+    } else {
+      const item = messages[index];
+      select('sender').textContent = item.from;
+      subject.textContent = item.subject;
+      select('message').textContent = item.body;
+      feedback.textContent = '';
+      next.hidden = true;
+      actions.hidden = false;
+      for (const button of buttons) button.disabled = false;
+    }
+  }
+  function answer(action) {
+    if (answered || finished) return;
+    answered = true;
+    const item = messages[index];
+    const correct = action === item.action;
+    if (correct) score += 1;
+    select('inbox-score').textContent = 'Score '+score+'/'+messages.length;
+    for (const button of buttons) button.disabled = true;
+    feedback.textContent = (correct ? 'Correct. ' : 'Better choice: '+item.action+'. ')+item.tip;
+    next.textContent = index === messages.length-1 ? 'See shift report →' : 'Next message →';
+    next.hidden = false;
+    next.focus();
+  }
+  for (const button of buttons) button.addEventListener('click', () => answer(button.dataset.answer));
+  next.addEventListener('click', () => {
+    if (finished) {
+      launch('safety');
+      return;
+    }
+    index += 1;
+    finished = index === messages.length;
+    answered = false;
+    render();
+    subject.focus();
+  });
+  window.addEventListener('keydown', event => {
+    const button = buttons[Number(event.key)-1];
+    if (button && /^[123]$/.test(event.key)) {
+      event.preventDefault();
+      answer(button.dataset.answer);
+    }
+  }, {signal:keyboard.signal});
+  render();
+  return () => keyboard.abort();
+}
+
+const periods = ['Morning','Midday','Afternoon','Bedtime'];
+const careActions = {
+  feed: {label:'Make a snack', room:'Kitchen', prop:'house', changes:[43,-4,-9], line:'He ate around the crust in a perfect square.'},
+  play: {label:'Play outside', room:'Garden', prop:'tree', changes:[-13,42,-12], line:'He named a rock and insisted it come home.'},
+  rest: {label:'Read and rest', room:'Bedroom', prop:'house', changes:[-10,-3,46], line:'He requested the same page three times. It worked.'}
+};
+function mountCare() {
+  gameBody.innerHTML = '<div class="game-frame"><div class="hud"><strong id="care-day"></strong><span id="care-period"></span><span id="care-reward"></span></div><div class="care-board"><div class="care-room" id="care-room" data-room="Kitchen"><span class="room-name" id="room-label">Kitchen</span><img class="pixel prop" id="care-prop" alt=""><img class="pixel" id="care-son" alt="Your pixel kid"></div><div class="care-info"><span class="carer-note">You have 4 turns per day</span><h2 id="care-heading" tabindex="-1">Meet Pip.</h2><p class="care-message" id="care-message" role="status">Get Pip through three days. Finish each day with every need at 40 or higher to earn a gold star.</p><div class="needs"><label>Fullness <progress id="need-0" max="100"></progress><span id="value-0"></span></label><label>Fun <progress id="need-1" max="100"></progress><span id="value-1"></span></label><label>Energy <progress id="need-2" max="100"></progress><span id="value-2"></span></label></div><div class="choices" id="care-actions"></div><button class="btn" id="care-next" hidden>Start next day →</button></div></div></div>';
+  const actions = select('care-actions');
+  const next = select('care-next');
+  const heading = select('care-heading');
+  const message = select('care-message');
+  const son = select('care-son');
+  const prop = select('care-prop');
+  let day = 1;
+  let turn = 0;
+  let stars = 0;
+  let finished = false;
+  let activity = null;
+  let values = [62,65,70];
+  const keyboard = new AbortController();
+
+  function render() {
+    select('care-day').textContent = 'Day '+day+'/3';
+    select('care-period').textContent = periods[turn] ?? 'Day complete';
+    select('care-reward').textContent = 'Gold stars '+stars+'/3';
+    values.forEach((value,i) => {
+      select('need-'+i).value = value;
+      select('value-'+i).textContent = value;
+    });
+    const room = activity?.room ?? 'Kitchen';
+    select('care-room').dataset.room = room;
+    select('room-label').textContent = room;
+    prop.src = art[activity?.prop ?? 'house'];
+    son.src = art[Math.min(...values) < 30 ? 'sleepy' : 'son'];
+  }
+  function act(key) {
+    if (turn >= periods.length || finished) return;
+    activity = careActions[key];
+    values = values.map((value,i) => Math.min(100,Math.max(0,value+activity.changes[i])));
+    turn += 1;
+    const weakest = values.indexOf(Math.min(...values));
+    heading.textContent = ['Pip could eat.','Pip wants to play.','Pip looks sleepy.'][weakest];
+    message.textContent = activity.line;
+    if (turn === periods.length) {
+      const earned = Math.min(...values) >= 40;
+      if (earned) stars += 1;
+      actions.hidden = true;
+      next.hidden = false;
+      heading.textContent = earned ? 'Gold star earned!' : 'Pip made it to bedtime.';
+      message.textContent = earned ? 'All three needs reached 40 or higher.' : 'A need dropped below 40. Try a different mix tomorrow.';
+      if (day === 3) {
+        finished = true;
+        scores.care = Math.max(scores.care ?? 0,stars);
+        heading.textContent = stars === 3 ? 'Gold-star household!' : 'Three days complete.';
+        message.textContent = stars+' of 3 gold stars. Best this session '+scores.care+'/3.';
+        next.textContent = 'Start over';
+      }
+      next.focus();
+    }
+    render();
+  }
+  const actionKeys = Object.keys(careActions);
+  for (const [i,key] of actionKeys.entries()) {
+    const button = document.createElement('button');
+    button.className = 'btn soft';
+    button.textContent = (i+1)+' · '+careActions[key].label;
+    button.addEventListener('click', () => act(key));
+    actions.append(button);
+  }
+  next.addEventListener('click', () => {
+    if (finished) {
+      launch('care');
+      return;
+    }
+    day += 1;
+    turn = 0;
+    activity = null;
+    values = values.map((value,i) => Math.max(45,Math.min(95,value+[-12,-8,18][i])));
+    heading.textContent = 'Good morning, Pip.';
+    message.textContent = 'Breakfast awaits. Pip claims bedtime was three years ago.';
+    actions.hidden = false;
+    next.hidden = true;
+    render();
+    heading.focus();
+  });
+  window.addEventListener('keydown', event => {
+    const key = actionKeys[Number(event.key)-1];
+    if (key && /^[123]$/.test(event.key) && !event.repeat) {
+      event.preventDefault();
+      act(key);
+    }
+  }, {signal:keyboard.signal});
+  render();
+  return () => keyboard.abort();
+}
 </script>
 </body>
 </html>
